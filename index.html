@@ -57,9 +57,10 @@
           <a class="nav-link" href="#requirements" data-nav-link="requirements">Before you start</a>
 
           <p class="nav-label">Guides</p>
-          <a class="nav-link" href="#free-no-pc" data-nav-link="free-no-pc">Free, No PC</a>
-          <a class="nav-link" href="#free-pc" data-nav-link="free-pc">Free, PC</a>
-          <a class="nav-link" href="#paid-no-pc" data-nav-link="paid-no-pc">Paid, No PC</a>
+          <a class="nav-link" href="#esign-developer" data-nav-link="esign-developer">ESign · Developer account</a>
+          <a class="nav-link" href="#free-no-pc" data-nav-link="free-no-pc">Free certificate</a>
+          <a class="nav-link" href="#free-pc" data-nav-link="free-pc">Sideloadly</a>
+          <a class="nav-link" href="#paid-no-pc" data-nav-link="paid-no-pc">Paid certificate</a>
         </nav>
 
         <div class="sidebar__footer">
@@ -83,13 +84,13 @@
               </p>
               <div class="hero-actions">
                 <a class="button button--primary" href="#requirements">Read the requirements <span aria-hidden="true">↓</span></a>
-                <a class="text-link" href="#free-no-pc">Jump to the first guide <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="#esign-developer">Jump to the first guide <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
 
           <div class="hero-meta" aria-label="Guide summary">
-            <div><strong>03</strong><span>installation routes</span></div>
+            <div><strong>04</strong><span>installation routes</span></div>
             <div><strong>iOS</strong><span>device-focused steps</span></div>
             <div><strong>v1</strong><span>community notes</span></div>
           </div>
@@ -101,25 +102,31 @@
               <p class="kicker">Start here</p>
               <h2>Pick your installation route</h2>
             </div>
-            <p class="section-summary">Three guides, one destination. Use the filters or choose a card to get moving.</p>
+            <p class="section-summary">Four guides, one destination. Use the filters or choose a card to get moving.</p>
           </div>
 
           <div class="guide-grid" id="guide-cards">
+            <a class="guide-card" href="#esign-developer" data-searchable="esign developer account open minis localdevvpn terminal pair sign tale stars no pc">
+              <div class="guide-card__top"><span class="guide-number">01</span><span class="pill">Developer · No PC</span></div>
+              <h3>ESign using Developer account</h3>
+              <p>Install ESign with Open Minis and LocalDevVPN, then sign Tale Stars with your Apple Account.</p>
+              <span class="guide-card__link">Open guide <span aria-hidden="true">↗</span></span>
+            </a>
             <a class="guide-card" href="#free-no-pc" data-searchable="free no pc brain tale stars ipa dns ksign">
-              <div class="guide-card__top"><span class="guide-number">01</span><span class="pill">Free · No PC</span></div>
-              <h3>Free, No PC</h3>
+              <div class="guide-card__top"><span class="guide-number">02</span><span class="pill">Free · No PC</span></div>
+              <h3>Free certificate</h3>
               <p>Sign and install Tale Stars directly on your iPhone with Ksign and Tale DNS.</p>
               <span class="guide-card__link">Open guide <span aria-hidden="true">↗</span></span>
             </a>
             <a class="guide-card" href="#free-pc" data-searchable="free pc sideloadly itunes developer mode apple id">
-              <div class="guide-card__top"><span class="guide-number">02</span><span class="pill">Free · PC</span></div>
-              <h3>Free, PC</h3>
+              <div class="guide-card__top"><span class="guide-number">03</span><span class="pill">Free · PC</span></div>
+              <h3>Sideloadly</h3>
               <p>Use Sideloadly from a computer, then enable Developer Mode and trust the profile.</p>
               <span class="guide-card__link">Open guide <span aria-hidden="true">↗</span></span>
             </a>
             <a class="guide-card" href="#paid-no-pc" data-searchable="paid no pc muacert certificate ksign udid developer mode">
-              <div class="guide-card__top"><span class="guide-number">03</span><span class="pill">Paid · No PC</span></div>
-              <h3>Paid, No PC</h3>
+              <div class="guide-card__top"><span class="guide-number">04</span><span class="pill">Paid · No PC</span></div>
+              <h3>Paid certificate</h3>
               <p>Use a paid certificate flow through muacert, then install and sign with Ksign.</p>
               <span class="guide-card__link">Open guide <span aria-hidden="true">↗</span></span>
             </a>
@@ -129,12 +136,53 @@
 
         <div class="content-divider" aria-hidden="true"><span></span><span></span><span></span></div>
 
-        <section class="guide-section page-section" id="free-no-pc" data-section="free-no-pc" data-searchable="free no pc brain tale stars ipa dns required tale dns ksign anti-revoke">
+        <section class="guide-section page-section" id="esign-developer" data-section="esign-developer" data-searchable="esign developer account open minis localdevvpn pairing code terminal apple account certificate trust tale stars ipa">
           <div class="guide-section__header">
             <div class="guide-index">01</div>
             <div>
+              <p class="kicker">Developer account · no computer</p>
+              <h2>ESign using Developer account</h2>
+              <p>Install ESign on your iPhone with Open Minis and LocalDevVPN, then use it to sign Tale Stars.</p>
+            </div>
+          </div>
+
+          <div class="requirements-block">
+            <h3>Requirements</h3>
+            <ul class="link-list">
+              <li><a href="https://apps.apple.com/app/id6759188481" target="_blank" rel="noopener">Open Minis</a></li>
+              <li><a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a></li>
+            </ul>
+          </div>
+
+          <div class="step-group">
+            <div class="step-group__title"><span>01</span><h3>Installing ESign</h3></div>
+            <ol class="steps">
+              <li>Make sure you're connected to Wi-Fi and LocalDevVPN, and that Open Minis notifications are enabled.</li>
+              <li>
+                Open this link in Open Minis:
+                <a class="button button--inline" href="minis://open_terminal?init_command=wget%20-qO-%20https%3A%2F%2Fapplejr.net%2Fsideload%2Finstall.sh%20%7C%20sh">Open in Open Minis <span aria-hidden="true">↗</span></a>
+              </li>
+              <li>
+                Or execute this command in Open Minis:
+                <pre class="code-block"><code>wget -qO- https://applejr.net/sideload/install.sh | sh</code></pre>
+              </li>
+              <li>When you get asked to pair your device, tap <strong>Start pairing</strong>, open Settings, go to <strong>Privacy &amp; Security → Developer Mode</strong> and select <strong>Pair with E-sign</strong>.</li>
+              <li>Enter your passcode and wait until a notification pops up with your pairing code. Enter it and return to Open Minis.</li>
+              <li>Sign into your Apple Account.</li>
+              <li>After that, it will start installing ESign.</li>
+              <li>Go to <strong>Settings → VPN &amp; Device Management → Apple Account's certificate → Trust</strong>.</li>
+              <li>Open ESign, go to <strong>Settings</strong> and sign into your Apple Account.</li>
+              <li>Now you can start installing Tale Stars within ESign.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="guide-section page-section" id="free-no-pc" data-section="free-no-pc" data-searchable="free no pc brain tale stars ipa dns required tale dns ksign anti-revoke">
+          <div class="guide-section__header">
+            <div class="guide-index">02</div>
+            <div>
               <p class="kicker">Free installation · no computer</p>
-              <h2>Free, No PC</h2>
+              <h2>Free certificate</h2>
               <p>Install the IPA on your iPhone using Tale DNS and Ksign.</p>
               <p class="guide-credit">Guide by: <strong>xyzAtanas</strong></p>
             </div>
@@ -201,10 +249,10 @@
 
         <section class="guide-section page-section" id="free-pc" data-section="free-pc" data-searchable="free pc sideloadly itunes tale stars ipa developer mode profile trust apple id">
           <div class="guide-section__header">
-            <div class="guide-index">02</div>
+            <div class="guide-index">03</div>
             <div>
               <p class="kicker">Free installation · computer required</p>
-              <h2>Free, PC</h2>
+              <h2>Sideloadly</h2>
               <p>Use Sideloadly on your computer, then finish setup on your iPhone.</p>
               <p class="guide-credit">Guide by: <strong>vsayc</strong></p>
             </div>
@@ -256,10 +304,10 @@
 
         <section class="guide-section page-section" id="paid-no-pc" data-section="paid-no-pc" data-searchable="paid no pc muacert top up funds add device udid certificate ksign ipa tale stars developer mode game mode backloop">
           <div class="guide-section__header">
-            <div class="guide-index">03</div>
+            <div class="guide-index">04</div>
             <div>
               <p class="kicker">Paid installation · no computer</p>
-              <h2>Paid, No PC</h2>
+              <h2>Paid certificate</h2>
               <p>Use a paid certificate service, then install the signer app and Tale Stars on your iPhone.</p>
               <p class="guide-credit">Guide by: <strong>xyzAtanas</strong></p>
             </div>
