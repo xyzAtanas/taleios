@@ -21,11 +21,7 @@ In Open Minis: **Minis › Settings › Terminal**, then paste:
 wget -qO- https://cdn.jsdelivr.net/gh/xyzAtanas/taleios@main/install/install.sh | sh
 ```
 
-If jsDelivr is blocked:
-
-```sh
-wget -qO- https://raw.githubusercontent.com/xyzAtanas/taleios/main/install/install.sh | sh
-```
+If jsDelivr is blocked, use a VPN that reaches it and run the same command again.
 
 The same command can be opened directly in Open Minis:
 
