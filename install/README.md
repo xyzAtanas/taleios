@@ -18,19 +18,19 @@ free team. No computer, paid certificate, or third-party signing service.
 In Open Minis: **Minis › Settings › Terminal**, then paste:
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/xyzAtanas/taleios/main/install/install.sh | sh
+wget -qO- https://fastly.jsdelivr.net/gh/xyzAtanas/taleios@main/install/install.sh | sh
 ```
 
-If `raw.githubusercontent.com` is blocked:
+If jsDelivr is blocked:
 
 ```sh
-wget -qO- https://fastly.jsdelivr.net/gh/xyzAtanas/taleios@main/install/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/xyzAtanas/taleios/main/install/install.sh | sh
 ```
 
 The same command can be opened directly in Open Minis:
 
 ```text
-minis://open_terminal?init_command=wget%20-qO-%20https%3A%2F%2Fraw.githubusercontent.com%2FxyzAtanas%2Ftaleios%2Fmain%2Finstall%2Finstall.sh%20%7C%20sh
+minis://open_terminal?init_command=wget%20-qO-%20https%3A%2F%2Ffastly.jsdelivr.net%2Fgh%2FxyzAtanas%2Ftaleios%40main%2Finstall%2Finstall.sh%20%7C%20sh
 ```
 
 When siboot asks which developer team signs, choose the **Free** team. Keep

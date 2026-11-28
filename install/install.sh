@@ -4,11 +4,11 @@
 #
 # In Minis › Settings › Terminal:
 #
-#   wget -qO- https://raw.githubusercontent.com/xyzAtanas/taleios/main/install/install.sh | sh
-#
-# Where raw.githubusercontent.com is blocked, use jsDelivr:
-#
 #   wget -qO- https://fastly.jsdelivr.net/gh/xyzAtanas/taleios@main/install/install.sh | sh
+#
+# Where jsDelivr is blocked, use raw.githubusercontent.com:
+#
+#   wget -qO- https://raw.githubusercontent.com/xyzAtanas/taleios/main/install/install.sh | sh
 printf '%s\n' 'Tale Stars installer 1.0.0 · Open Minis · free Apple Account certificate'
 set -eu
 umask 077
