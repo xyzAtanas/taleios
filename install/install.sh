@@ -4,7 +4,7 @@
 #
 # In Minis › Settings › Terminal:
 #
-#   wget -qO- https://fastly.jsdelivr.net/gh/xyzAtanas/taleios@main/install/install.sh | sh
+#   wget -qO- https://cdn.jsdelivr.net/gh/xyzAtanas/taleios@main/install/install.sh | sh
 #
 # Where jsDelivr is blocked, use raw.githubusercontent.com:
 #
