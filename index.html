@@ -149,7 +149,7 @@
           <div class="requirements-block">
             <h3>Requirements</h3>
             <ul class="link-list">
-              <li><a href="https://testflight.apple.com/join/3BdkA5c3" target="_blank" rel="noopener">Open Minis</a></li>
+              <li><a href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">rootshell</a></li>
               <li><a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a></li>
             </ul>
           </div>
@@ -157,17 +157,13 @@
           <div class="step-group">
             <div class="step-group__title"><span>01</span><h3>Installing ESign</h3></div>
             <ol class="steps">
-              <li>Make sure you're connected to Wi-Fi and LocalDevVPN, and that Open Minis notifications are enabled.</li>
+              <li>Make sure you're connected to Wi-Fi and LocalDevVPN, and that In RootShell → Settings → General, turn on Location Diary Mode and Terminal Notifications. Under Terminal, turn on Open Links from Programs. Tap Allow if RootShell asks for Local Network access.</li>
               <li>
-                Open this link in Open Minis:
-                <a class="button button--inline" href="minis://open_terminal?init_command=wget%20-qO-%20https%3A%2F%2Fapplejr.net%2Fsideload%2Finstall.sh%20%7C%20sh">Open in Open Minis <span aria-hidden="true">↗</span></a>
-              </li>
-              <li>
-                Or execute this command in Open Minis:
-                <pre class="code-block"><code>wget -qO- https://applejr.net/sideload/install.sh | sh</code></pre>
+                Run this command in rootshell:
+                <pre class="code-block"><code>sh -c "$(curl -fsSL https://applejr.net/sideload/rootshell/install.sh)"</code></pre>
               </li>
               <li>When you get asked to pair your device, tap <strong>Start pairing</strong>, open Settings, go to <strong>Privacy &amp; Security → Developer Mode</strong> and select <strong>Pair with E-sign</strong>.</li>
-              <li>Enter your passcode and wait until a notification pops up with your pairing code. Enter it and return to Open Minis.</li>
+              <li>Enter your passcode and wait until a notification pops up with your pairing code. Enter it and return to rootshell.</li>
               <li>Sign into your Apple Account.</li>
               <li>After that, it will start installing ESign.</li>
               <li>Go to <strong>Settings → VPN &amp; Device Management → Apple Account's certificate → Trust</strong>.</li>
