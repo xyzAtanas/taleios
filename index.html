@@ -57,7 +57,7 @@
           <a class="nav-link" href="#requirements" data-nav-link="requirements">Before you start</a>
 
           <p class="nav-label">Guides</p>
-          <a class="nav-link" href="#esign-developer" data-nav-link="esign-developer">ESign · Developer account</a>
+          <a class="nav-link" href="#esign-developer" data-nav-link="esign-developer">SideStore · Developer account</a>
           <a class="nav-link" href="#free-no-pc" data-nav-link="free-no-pc">Free certificate</a>
           <a class="nav-link" href="#free-pc" data-nav-link="free-pc">Sideloadly</a>
           <a class="nav-link" href="#paid-no-pc" data-nav-link="paid-no-pc">Paid certificate</a>
@@ -106,10 +106,10 @@
           </div>
 
           <div class="guide-grid" id="guide-cards">
-            <a class="guide-card" href="#esign-developer" data-searchable="esign developer account open minis localdevvpn terminal pair sign tale stars no pc">
+            <a class="guide-card" href="#esign-developer" data-searchable="sidestore developer account open minis wireguard loopback terminal pair sign tale stars no pc">
               <div class="guide-card__top"><span class="guide-number">01</span><span class="pill">Developer · No PC</span></div>
-              <h3>ESign using Developer account</h3>
-              <p>Install ESign with rootshell and LocalDevVPN, then sign Tale Stars with your Apple Account.</p>
+              <h3>SideStore using Developer account</h3>
+              <p>Install SideStore with a-Shell, WireGuard and Loopback, then sign Tale Stars with your Apple Account.</p>
               <span class="guide-card__link">Open guide <span aria-hidden="true">↗</span></span>
             </a>
             <a class="guide-card" href="#free-no-pc" data-searchable="free no pc brain tale stars ipa dns ksign">
@@ -136,39 +136,40 @@
 
         <div class="content-divider" aria-hidden="true"><span></span><span></span><span></span></div>
 
-        <section class="guide-section page-section" id="esign-developer" data-section="esign-developer" data-searchable="esign developer account open minis localdevvpn pairing code terminal apple account certificate trust tale stars ipa">
+        <section class="guide-section page-section" id="esign-developer" data-section="esign-developer" data-searchable="sidestore developer account open minis wireguard loopback pairing code terminal apple account certificate trust tale stars ipa">
           <div class="guide-section__header">
             <div class="guide-index">01</div>
             <div>
               <p class="kicker">Developer account · no computer</p>
-              <h2>ESign using Developer account</h2>
-              <p>Install ESign on your iPhone with rootshell and LocalDevVPN, then use it to sign Tale Stars.</p>
+              <h2>SideStore using Developer account</h2>
+              <p>Install SideStore on your iPhone with a-Shell, WireGuard and Loopback, then use it to sign Tale Stars.</p>
             </div>
           </div>
 
           <div class="requirements-block">
             <h3>Requirements</h3>
             <ul class="link-list">
-              <li><a href="https://apps.apple.com/app/id6755794662" target="_blank" rel="noopener">rootshell</a></li>
-              <li><a href="https://apps.apple.com/app/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a></li>
+              <li><a href="https://apps.apple.com/app/id1543537943" target="_blank" rel="noopener">a-Shell</a></li>
+              <li><a href="https://apps.apple.com/app/id1441195209" target="_blank" rel="noopener">WireGuard</a></li>
+              <li><a href="https://sideinstaller.net/assets/Loopback.conf" target="_blank" rel="noopener">Loopback (for WireGuard)</a></li>
             </ul>
           </div>
 
           <div class="step-group">
-            <div class="step-group__title"><span>01</span><h3>Installing ESign</h3></div>
+            <div class="step-group__title"><span>01</span><h3>Installing SideStore</h3></div>
             <ol class="steps">
-              <li>Make sure you're connected to Wi-Fi and LocalDevVPN, and that In RootShell → Settings → General, turn on Location Diary Mode and Terminal Notifications. Under Terminal, turn on Open Links from Programs. Tap Allow if RootShell asks for Local Network access.</li>
+              <li>Make sure you're connected to Wi-Fi. Open WireGuard, import the Loopback configuration, and turn it on. In a-Shell → Settings → General, turn on Location Diary Mode and Terminal Notifications. Under Terminal, turn on Open Links from Programs. Tap Allow if a-Shell asks for Local Network access.</li>
               <li>
-                Run this command in rootshell:
-                <pre class="code-block"><code>sh -c "$(curl -fsSL https://applejr.net/sideload/rootshell/install.sh)"</code></pre>
+                Run this command in a-Shell:
+                <pre class="code-block"><code>curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</code></pre>
               </li>
-              <li>When you get asked to pair your device, tap <strong>Start pairing</strong>, open Settings, go to <strong>Privacy &amp; Security → Developer Mode</strong> and select <strong>Pair with E-sign</strong>.</li>
-              <li>Enter your passcode and wait until a notification pops up with your pairing code. Enter it and return to rootshell.</li>
+              <li>When you get asked to pair your device, tap <strong>Start pairing</strong>, open Settings, go to <strong>Privacy &amp; Security → Developer Mode</strong> and select <strong>Pair with SideStore</strong>.</li>
+              <li>Enter your passcode and wait until a notification pops up with your pairing code. Enter it and return to a-Shell.</li>
               <li>Sign into your Apple Account.</li>
-              <li>After that, it will start installing ESign.</li>
+              <li>After that, it will start installing SideStore.</li>
               <li>Go to <strong>Settings → VPN &amp; Device Management → Apple Account's certificate → Trust</strong>.</li>
-              <li>Open ESign, go to <strong>Settings</strong> and sign into your Apple Account.</li>
-              <li>Now you can start installing Tale Stars within ESign.</li>
+              <li>Open SideStore, go to <strong>Settings</strong> and sign into your Apple Account.</li>
+              <li>Now you can start installing Tale Stars within SideStore.</li>
             </ol>
           </div>
         </section>
