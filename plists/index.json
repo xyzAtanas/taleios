@@ -1,0 +1,79 @@
+{
+  "app": "Brawl Stars",
+  "version": "70.877",
+  "base_url": "https://xyzatanas.github.io/taleios/",
+  "entries": [
+    {
+      "slug": "chengdu-railway-bureau",
+      "plist": "plists/chengdu-railway-bureau.plist",
+      "team": "Chengdu Railway Bureau",
+      "profile": "zhctAppProfile.20271101",
+      "bundle_id": "com.cd-rail.zhct",
+      "expires": "2027-10-02",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/chengdu-railway-bureau.ipa"
+    },
+    {
+      "slug": "ecolab-inc",
+      "plist": "plists/ecolab-inc.plist",
+      "team": "Ecolab Inc",
+      "profile": "epiddev",
+      "bundle_id": "com.apps.epid",
+      "expires": "2027-09-06",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/ecolab-inc.ipa"
+    },
+    {
+      "slug": "hsbc-bank-plc",
+      "plist": "plists/hsbc-bank-plc.plist",
+      "team": "HSBC Bank plc",
+      "profile": "hk.com.hsbc.enterprise.hsbchkrewards.local2 InHouse",
+      "bundle_id": "hk.com.hsbc.enterprise.hsbchkrewards.local2",
+      "expires": "2027-05-04",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/hsbc-bank-plc.ipa"
+    },
+    {
+      "slug": "jiangsu-simcere",
+      "plist": "plists/jiangsu-simcere.plist",
+      "team": "Jiangsu Simcere Pharmaceutical Co.,Ltd",
+      "profile": "workone",
+      "bundle_id": "com.worksin.one",
+      "expires": "2027-06-23",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/jiangsu-simcere.ipa"
+    },
+    {
+      "slug": "moving-increasingly",
+      "plist": "plists/moving-increasingly.plist",
+      "team": "Moving Increasingly Interconnected Technology Co., Ltd",
+      "profile": "comoaddw",
+      "bundle_id": "com.shenmapower.mobileoadd",
+      "expires": "2027-06-13",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/moving-increasingly.ipa"
+    },
+    {
+      "slug": "nonghyup",
+      "plist": "plists/nonghyup.plist",
+      "team": "NongHyup Agribusiness Group Inc.",
+      "profile": "NongHyup Agribusiness Group Inc InHouse MDM",
+      "bundle_id": "com.nonghyup.nheconomy.mdm",
+      "expires": "2027-07-01",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/nonghyup.ipa"
+    },
+    {
+      "slug": "xl-axiata",
+      "plist": "plists/xl-axiata.plist",
+      "team": "XL AXIATA, PT TBK",
+      "profile": "MyXL-UniversalDist",
+      "bundle_id": "com.xl.MyXL.Giant-staging",
+      "expires": "2027-02-19",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/xl-axiata.ipa"
+    },
+    {
+      "slug": "yonsei-medical-center",
+      "plist": "plists/yonsei-medical-center.plist",
+      "team": "Yonsei Medical Center",
+      "profile": "HandyGW InHouse",
+      "bundle_id": "com.severance.mobile.yuhsGW",
+      "expires": "2027-01-19",
+      "ipa": "https://github.com/xyzAtanas/taleios/releases/download/v12.1/yonsei-medical-center.ipa"
+    }
+  ]
+}
