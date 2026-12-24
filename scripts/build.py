@@ -177,11 +177,14 @@ def sign_all(certs_dir, ipa, zsign, ipas_dir, work_dir):
         prof_path = os.path.join(cdir, "profile.mobileprovision")
         pl = read_profile(open(prof_path, "rb").read())
         out = os.path.join(ipas_dir, slug + ".ipa")
+        if os.path.isfile(out) and os.path.getsize(out) > 0:
+            print("exists:", out, flush=True)
+            continue
         cmd = [
             zsign,
             "-q",
             "-z",
-            "9",
+            "1",
             "-b",
             bundle_id_for(pl),
             "-k",
