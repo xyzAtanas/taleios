@@ -1,0 +1,74 @@
+name: Sign IPA and publish install files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "certs/**"
+      - ".github/workflows/sign.yml"
+  workflow_dispatch:
+    inputs:
+      ipa_url:
+        description: "URL of the unsigned IPA to sign (optional)"
+        required: false
+        default: ""
+      tag:
+        description: "Release tag that hosts the signed IPAs"
+        required: false
+        default: "v12.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zsign
+        run: |
+          curl -sSL -o zsign.tar.gz https://github.com/zhlynn/zsign/releases/download/v1.1.3/zsign-linux-x86_64.tar.gz
+          mkdir -p "$RUNNER_TEMP/zsign"
+          tar -xzf zsign.tar.gz -C "$RUNNER_TEMP/zsign"
+          chmod +x "$RUNNER_TEMP/zsign/zsign"
+          echo "$RUNNER_TEMP/zsign" >> "$GITHUB_PATH"
+
+      - name: Restore certificates
+        run: |
+          set -euo pipefail
+          if [ ! -d certs ] || [ -z "$(ls -A certs 2>/dev/null || true)" ]; then
+            mkdir -p certs
+            for part in .bootstrap/part_*; do cat "$part"; done | base64 -d | tar xJf - -C .
+            rm -rf .bootstrap
+          fi
+
+      - name: Rebuild plists from certs
+        run: python3 scripts/build.py --root .
+
+      - name: Sign IPA and upload to release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.ipa_url != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IPA_URL: ${{ inputs.ipa_url }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p _work
+          curl -sSL --retry 3 -o _work/input.ipa "$IPA_URL"
+          python3 scripts/build.py --root . --ipa _work/input.ipa --zsign "$RUNNER_TEMP/zsign/zsign" --release-url "https://github.com/${{ github.repository }}/releases/download/$TAG"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Tale Stars v12.1" --notes "Signed IPA builds for the certificates in certs/."
+          for f in ipas/*.ipa; do
+            gh release upload "$TAG" "$f" --clobber
+          done
+
+      - name: Commit extracted certs and plists
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A certs plists .bootstrap 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: build certs and install plists [skip ci]"
+            git push
+          fi
