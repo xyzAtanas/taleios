@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Install Tale Stars with a certificate from the taleios repository" />
+    <title>Install Tale Stars · taleios</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .install-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+      .install-head h1 { margin: 8px 0 12px; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; }
+      .install-head p { color: var(--text-soft); margin: 0 0 24px; }
+      .install-grid { display: grid; gap: 14px; }
+      .install-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .install-card h2 { margin: 0 0 4px; font-size: 18px; }
+      .install-card small { color: var(--text-muted); display: block; }
+      .install-button {
+        display: inline-block;
+        background: var(--accent);
+        color: #06131d;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        white-space: nowrap;
+      }
+      .install-button:hover, .install-button:focus-visible { color: #06131d; opacity: 0.9; text-decoration: none; }
+      .install-status { color: var(--text-muted); }
+      .install-back { color: var(--text-soft); text-decoration: none; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main class="install-wrap">
+      <a class="install-back" href="index.html">← Back to guide</a>
+      <div class="install-head">
+        <div class="eyebrow"><span class="eyebrow__line"></span>itms-services</div>
+        <h1>Install <em>Tale Stars</em></h1>
+        <p>
+          Open this page in Safari on your iPhone or iPad. Tap Install next to a certificate.
+          The list is built automatically from the plist files in this repository.
+        </p>
+      </div>
+      <div id="install-list" class="install-grid">
+        <p class="install-status">Loading plists…</p>
+      </div>
+    </main>
+    <script>
+      const list = document.querySelector("#install-list");
+      const base = new URL(".", window.location.href);
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        }[c]));
+      }
+
+      async function load() {
+        try {
+          const res = await fetch("plists/index.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const index = await res.json();
+          const entries = Array.isArray(index) ? index : index.entries || [];
+          if (!entries.length) {
+            list.innerHTML = '<p class="install-status">No plist files were found.</p>';
+            return;
+          }
+          list.innerHTML = entries.map((entry) => {
+            const plistUrl = new URL(entry.plist || `plists/${entry.slug}.plist`, base).href;
+            const installUrl = `itms-services://?action=download-manifest&url=${encodeURIComponent(plistUrl)}`;
+            const title = entry.team || entry.slug;
+            const meta = [entry.profile, entry.expires ? `expires ${entry.expires}` : ""]
+              .filter(Boolean).join(" · ");
+            return `
+              <div class="install-card">
+                <div>
+                  <h2>${escapeHtml(title)}</h2>
+                  <small>${escapeHtml(meta)}</small>
+                </div>
+                <a class="install-button" href="${escapeHtml(installUrl)}">Install</a>
+              </div>`;
+          }).join("");
+        } catch (err) {
+          list.innerHTML = '<p class="install-status">Could not read plists/index.json: ' + escapeHtml(err.message) + "</p>";
+        }
+      }
+
+      load();
+    </script>
+  </body>
+</html>
