@@ -26,10 +26,10 @@ from urllib.parse import quote
 
 PASSWORDS = ["1", "khoindvn.io.vn", "khoindvn"]
 DEFAULT_BASE_URL = "https://xyzatanas.github.io/taleios/"
-DEFAULT_RELEASE_URL = "https://github.com/xyzAtanas/taleios/releases/download/v12.1"
-BUNDLE_ID = "com.supercell.laser"
+DEFAULT_RELEASE_URL = "https://github.com/xyzAtanas/taleios/releases/download/v12"
+BUNDLE_ID = "com.tale.stars"
 BUNDLE_VERSION = "70.877"
-APP_TITLE = "Brawl Stars"
+APP_TITLE = "Tale Stars"
 
 
 def slugify(name):
