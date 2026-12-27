@@ -321,7 +321,7 @@
 	<key>PayloadIdentifier</key>
 	<string>com.tale.dns</string>
 	<key>PayloadOrganization</key>
-	<string>Tale Stars community</string>
+	<string>Tale community</string>
 	<key>PayloadRemovalDisallowed</key>
 	<false/>
 	<key>PayloadScope</key>
