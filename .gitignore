@@ -1,0 +1,4 @@
+ipas/*.ipa
+.zsign-work/
+_work/
+__pycache__/
